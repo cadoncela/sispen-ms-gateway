@@ -1,0 +1,29 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+      - id: sispen-ms-admin-pen
+        uri: lb://sispen-ms-admin-pen
+        predicates:
+        - Path=/pen/**
+        filters:
+        - StripPrefix=1
+      - id: sispen-ms-admin-files
+        uri: lb://sispen-ms-admin-files
+        predicates:
+        - Path=/files/**
+        filters:
+        - StripPrefix=1
+      - id: sispen-ms-keycloak-admin
+        uri: lb://sispen-ms-keycloak-admin
+        predicates:
+        - Path=/keycloak/admin/**
+        filters:
+        - StripPrefix=2   
+      - id: sispen-ms-keycloak-users
+        uri: lb://sispen-ms-keycloak-users
+        predicates:
+        - Path=/keycloak/users/**
+        filters:
+        - StripPrefix=2     
+          
